@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><title>Apartment planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#252926">
+<link rel="icon" href="./landing.svg">
+  <script type="module" crossorigin src="./assets/index-WydGOBPM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DZtrjKie.css">
+</head>
+<body>
+<main id="viewer">
+ <canvas id="space" tabindex="0" aria-label="Interactive model of our apartment"></canvas>
+ <div id="shade"></div>
+ <svg id="distance" aria-hidden="true"><g></g></svg>
+ <div id="labels"></div>
+ <div class="brand">
+   <svg viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 38V11L17 4v34m0-25 15-7v32M9 38V15l2-1v24m12 0V17l3-1v22M0 38h36"/></svg>
+   <div>Apartment<small>Shared plan</small></div>
+ </div>
+ <nav class="glass segment" aria-label="View mode">
+  <button id="walk" class="active" data-icon="walk">Explore</button><button id="plan" data-icon="plan">Floor plan</button>
+ </nav>
+ <div id="actions" class="row">
+  <button id="look" class="glass" aria-pressed="false" title="Look with the mouse (F) · Esc to exit" hidden><span data-icon="aim"></span>Free look</button>
+  <button data-icon="sun" class="glass circle" id="lighting" aria-label="Lighting"></button>
+  <button data-icon="camera" class="glass circle" id="photo" aria-label="Save view as image" title="Save image · Shift-click for a 4K room view"></button>
+  <button data-icon="expand" class="glass circle" id="expand" aria-label="Full screen"></button>
+  <button data-icon="help" class="glass circle" id="help" aria-label="About and controls"></button>
+ </div>
+ <section id="exploreNav">
+  <button id="mini" class="glass" aria-label="Open floor plan"><svg viewBox="797 201 673 901" id="minimap"></svg></button>
+  <div class="row glass" id="tour">
+   <button aria-label="Previous view" data-icon="left" id="prev"></button>
+   <button aria-label="Choose a room" id="choose"><span id="place">Living room</span><i data-icon="up"></i></button>
+   <button aria-label="Next view" data-icon="right" id="next"></button>
+  </div>
+  <div id="hint">Drag or use arrows to look <b>·</b> WASD to walk</div>
+  <div id="rooms" class="pop" hidden></div>
+ </section>
+ <section id="planNav" hidden>
+  <div id="zoom" class="glass row">
+   <button data-icon="minus" aria-label="Zoom out" id="out"></button>
+   <button data-icon="fit" aria-label="Fit plan" id="fit"></button>
+   <button data-icon="plus" aria-label="Zoom in" id="in"></button>
+  </div>
+  <div id="history" class="glass row">
+   <button data-icon="undo" aria-label="Undo" id="undo"></button>
+   <button data-icon="redo" aria-label="Redo" id="redo"></button>
+  </div>
+  <div id="estimate">Estimated dimensions <b>·</b> <button id="units">ft / in</button></div>
+ </section>
+ <div id="edit" class="row">
+  <button data-icon="ruler" class="glass circle" id="measure" aria-label="Measure floor"></button>
+  <button data-icon="plus" id="furnish">Furniture</button>
+ </div>
+ <aside class="pop" id="library" hidden>
+  <div class="heading"><h2>Furniture</h2><button class="close" data-icon="close" aria-label="Close furniture"></button></div>
+  <button id="try" class="solid" data-icon="sofa">Load two-desk layout</button>
+  <div id="arrange"><span id="count"></span><button id="clear">Clear layout</button></div>
+  <div id="catalog"></div>
+ </aside>
+ <aside class="pop" id="inspector" hidden>
+  <div class="heading"><h2 id="objectName"></h2><button class="close" data-icon="close" aria-label="Deselect"></button></div>
+  <span id="placement"></span>
+  <div class="size"><label>Width<input id="width" type="number" min="1" step="any"></label><label>Depth<input id="depth" type="number" min="1" step="any"></label><label>Height<input id="height" type="number" min="0.1" step="any"></label></div>
+  <div class="row settings">
+   <label>Finish <input type="color" id="color"></label>
+   <label>Rotation <input type="number" id="angle" step="1"></label>
+  </div>
+  <div class="row commands">
+   <button id="rotateL" data-icon="turnL" aria-label="Rotate left 90°"></button>
+   <button id="rotateR" data-icon="turnR" aria-label="Rotate right 90°"></button>
+   <button id="duplicate" data-icon="copy" aria-label="Duplicate"></button>
+   <button id="remove" data-icon="bin" aria-label="Remove"></button>
+  </div>
+ </aside>
+ <section id="lights" class="pop" hidden>
+   <div class="heading"><h2>Lighting</h2><button class="close" data-icon="close" aria-label="Close lighting"></button></div>
+   <label>Daylight<input type="range" id="day" min="10" max="170" value="100"></label>
+   <label>Fixtures<input type="range" id="electric" min="0" max="180" value="100"></label>
+   <button id="resetLight">Restore defaults</button>
+ </section>
+ <section id="about" class="pop" hidden>
+  <div class="heading"><h2>Apartment</h2><button data-icon="close" class="close" aria-label="Close information"></button></div>
+  <p>Two bedrooms, two baths and a balcony in this apartment. The leasing plan lists 830 ft² inside and 106 ft² outside.</p>
+  <h3>Exploring</h3>
+  <p>Drag or use the arrow keys to look around. Walk with WASD or double-tap clear floor. Scroll vertically to zoom or swipe horizontally on a trackpad to turn. Press 0 to reset the view.</p>
+  <p>On desktop, choose Free look or press F to turn with the mouse. Press Esc to release it. Click the balcony door to open it. Switch rooms with the arrows at the bottom.</p>
+  <h3>Planning</h3>
+  <p>Add a piece, drag it into place and edit its dimensions. Use R to rotate, Shift + R for 15° steps, arrow keys to nudge and Delete to remove. Drag empty space to pan. Double-click the floor to stand there. Use the ruler to pick two points.</p>
+  <p>Furniture saves in this browser for this copy of the planner. Click the camera to save a view. In Explore, hold Shift while clicking it to render a PNG with 3,840 pixels on the long edge.</p>
+  <h3>Scale and accuracy</h3>
+  <p>The plan is mirrored to match the walkthrough. The recess between the fridge partition and the window wall is estimated at 25 inches wide and 25½ inches deep before trim. Scale assumes 36-inch door openings, 60-inch tubs and a 9-foot ceiling. The drawn balcony measures about 54 ft² at this scale. Check all critical clearances on site.</p>
+ </section>
+ <div id="notice" role="status" hidden></div>
+ <div id="loading"><img src="./landing.svg" alt=""><strong>Apartment planner</strong><span>Opening 3D view</span><progress></progress></div>
+</main>
+</body></html>
