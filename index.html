@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#252926">
 <link rel="icon" href="./landing.svg">
-  <script type="module" crossorigin src="./assets/index-WydGOBPM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DZtrjKie.css">
+  <script type="module" crossorigin src="./assets/index-78gHLiaB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D9nX8HxW.css">
 </head>
 <body>
 <main id="viewer">
@@ -17,7 +17,7 @@
  <div id="labels"></div>
  <div class="brand">
    <svg viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 38V11L17 4v34m0-25 15-7v32M9 38V15l2-1v24m12 0V17l3-1v22M0 38h36"/></svg>
-   <div>Apartment<small>Shared plan</small></div>
+   <div>Apartment<small>Lounge layout</small></div>
  </div>
  <nav class="glass segment" aria-label="View mode">
   <button id="walk" class="active" data-icon="walk">Explore</button><button id="plan" data-icon="plan">Floor plan</button>
@@ -36,6 +36,7 @@
    <button aria-label="Choose a room" id="choose"><span id="place">Living room</span><i data-icon="up"></i></button>
    <button aria-label="Next view" data-icon="right" id="next"></button>
   </div>
+  <button id="lift" class="glass" hidden></button>
   <div id="hint">Drag or use arrows to look <b>·</b> WASD to walk</div>
   <div id="rooms" class="pop" hidden></div>
  </section>
@@ -57,14 +58,16 @@
  </div>
  <aside class="pop" id="library" hidden>
   <div class="heading"><h2>Furniture</h2><button class="close" data-icon="close" aria-label="Close furniture"></button></div>
-  <button id="try" class="solid" data-icon="sofa">Load two-desk layout</button>
+  <button id="try" class="solid" data-icon="sofa">Restore layout</button>
   <div id="arrange"><span id="count"></span><button id="clear">Clear layout</button></div>
+  <a id="compare"></a>
   <div id="catalog"></div>
  </aside>
  <aside class="pop" id="inspector" hidden>
   <div class="heading"><h2 id="objectName"></h2><button class="close" data-icon="close" aria-label="Deselect"></button></div>
   <span id="placement"></span>
   <div class="size"><label>Width<input id="width" type="number" min="1" step="any"></label><label>Depth<input id="depth" type="number" min="1" step="any"></label><label>Height<input id="height" type="number" min="0.1" step="any"></label></div>
+  <button id="adjustLift" class="solid" hidden></button>
   <div class="row settings">
    <label>Finish <input type="color" id="color"></label>
    <label>Rotation <input type="number" id="angle" step="1"></label>
@@ -89,6 +92,7 @@
   <p>Drag or use the arrow keys to look around. Walk with WASD or double-tap clear floor. Scroll vertically to zoom or swipe horizontally on a trackpad to turn. Press 0 to reset the view.</p>
   <p>On desktop, choose Free look or press F to turn with the mouse. Press Esc to release it. Click the balcony door to open it. Switch rooms with the arrows at the bottom.</p>
   <h3>Planning</h3>
+  <p>The lift-top table moves toward the sofa for meals. Select it to change the top position. Table dimensions refer to the closed size. Desk depth includes the chair.</p>
   <p>Add a piece, drag it into place and edit its dimensions. Use R to rotate, Shift + R for 15° steps, arrow keys to nudge and Delete to remove. Drag empty space to pan. Double-click the floor to stand there. Use the ruler to pick two points.</p>
   <p>Furniture saves in this browser for this copy of the planner. Click the camera to save a view. In Explore, hold Shift while clicking it to render a PNG with 3,840 pixels on the long edge.</p>
   <h3>Scale and accuracy</h3>
